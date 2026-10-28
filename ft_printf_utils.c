@@ -6,7 +6,7 @@
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/26 11:58:10 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/27 14:17:14 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/28 13:22:51 by vito          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,3 +38,23 @@ size_t ft_putstr(const char *s)
 	return(length);
 }
 
+int ft_putnb_base(long nb, int base)
+{
+	char *symbol;
+	int div;
+
+	symbol="0123456789abcdef";
+	if (nb < 0)
+	{
+		ft_putchar('-');
+		return (ft_putnb_base(-1 * nb, base) + 1);
+	}
+	else if (nb < base)
+		return ft_putchar(symbol[nb]);
+	else
+	{
+		div = ft_putnb_base(nb/base , base);
+		return div + ft_putnb_base(nb%base , base);
+	}
+
+}

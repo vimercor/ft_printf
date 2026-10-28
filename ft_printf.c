@@ -6,7 +6,7 @@
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/26 11:43:44 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/27 14:23:38 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/28 13:25:01 by vito          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,11 @@ static int format_percent(char caratter_type, size_t total,va_list *args)
     	total += ft_putchar(va_arg(*args, int));
     else if (caratter_type == 's')
 		total += ft_putstr(va_arg(*args, const char *));
-	if (caratter_type == '%')
+    else if (caratter_type == 'd')
+        total += ft_putnb_base((long)va_arg(*args, int), 10);
+    else if (caratter_type == 'x')
+        total += ft_putnb_base((long)va_arg(*args, unsigned int), 16);
+	else if (caratter_type == '%')
     	total += ft_putchar('%');
     // else if 
     // 	{
@@ -61,10 +65,10 @@ int ft_printf(const char *str, ...)
 
 #include <stdio.h>
 int main() {
-    int c = ft_printf("0%c1%%2345678",76);
-	printf("c = %d\n\n\n", c);
+    int c = ft_printf("%d\n",76);
+	printf("c = %d\n", c);
 
-	int p = printf("hello %s\n","this is a test");
-	printf("p = %d", p);
+	int p = printf("%d\n",76);
+	printf("p = %d\n", p);
     return 0;
 }
