@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        ::::::::            */
-/*   ft_printf_utils.c                                  :+:    :+:            */
+/*   ft_printf_str.c                                    :+:    :+:            */
 /*                                                     +:+                    */
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/26 11:58:10 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/30 12:52:45 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/30 16:28:52 by vimercor      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ size_t ft_strlen(const char *s)
 size_t ft_putstr(const char *s)
 {
 	size_t length;
-
+	if (s == NULL)
+		s = "(null)";
 	length = ft_strlen(s);
 	write(1, s, length);
 	return(length);

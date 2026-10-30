@@ -6,7 +6,7 @@
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/26 11:43:44 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/30 16:09:24 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/30 16:30:07 by vimercor      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,33 +28,25 @@ static int format_percent(char caratter_type, size_t total,va_list *args)
     //     total += ft_putpt((unsigned long)va_arg(*args, unsigned int));
 	else if (caratter_type == '%')
     	total += ft_putchar('%');
-    // else if 
-    // 	{
-    // 	    s = va_arg(*args, const char *);
-    // 	    total += ft_putstr(s);
-    // 	}
-    // else if (caratter_type == '%')
-    // 	{
-    // 	    total += ft_putchar('%');  // literal %
-    // 	}
 	return (total);	
 }
 
-// static int format_is_valid(char c)
-// {
-//     char *s;
-//     int i;
+static int format_is_valid(char c)
+{
+    char *s;
+    int i;
 
-//     i = 0;
-//     s = "cspdiuxX%";
-//         while (s[i] != '\0')
-//         {
-//             if (s[i] == c)
-//                 return (1);
-//             i++;
-//         }
-//     return (0);
-// }
+    i = 0;
+    s = "cspdiuxX%";
+        while (s[i] != '\0')
+        {
+            if (s[i] == c)
+                return (1);
+            i++;
+        }
+    return (0);
+}
+
 int ft_printf(const char *str, ...)
 {
     va_list args;
@@ -66,9 +58,9 @@ int ft_printf(const char *str, ...)
     va_start(args, str); 
     if (!str)
         return (0);  
-    while (str[i])// format is valid == 1
+    while (str[i])
     {
-        if (str[i] == '%')
+        if (str[i] == '%' && format_is_valid(str[i+1]))
         {
             i++;
             total = format_percent(str[i], total,&args);
@@ -84,7 +76,7 @@ int ft_printf(const char *str, ...)
 
 // #include <stdio.h>
 // int main() {
-//     int c = ft_printf("%d\n",1000);
+//     int c = printf(" NULL %s NULL ", NULL);
 // 	printf("c = %d\n", c);
 //     return 0;
 // }
