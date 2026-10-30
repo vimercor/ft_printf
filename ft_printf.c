@@ -6,7 +6,7 @@
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/26 11:43:44 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/30 16:30:07 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/30 17:26:22 by vimercor      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ static int format_percent(char caratter_type, size_t total,va_list *args)
         total += print_any_nb((long)va_arg(*args, int));
     else if (caratter_type == 'x' || caratter_type == 'X' || caratter_type == 'u')
         total += print_any_unsigned_nb((unsigned long)va_arg(*args, unsigned int), caratter_type);
-    // else if (caratter_type == 'p')
-    //     total += ft_putpt((unsigned long)va_arg(*args, unsigned int));
+    else if (caratter_type == 'p')
+        total += ft_putpt((unsigned long long)va_arg(*args, void *));
 	else if (caratter_type == '%')
     	total += ft_putchar('%');
 	return (total);	
@@ -74,9 +74,14 @@ int ft_printf(const char *str, ...)
 }   
 
 
-// #include <stdio.h>
-// int main() {
-//     int c = printf(" NULL %s NULL ", NULL);
-// 	printf("c = %d\n", c);
-//     return 0;
-// }
+#include <stdio.h>
+int main() {
+    void *a = NULL;
+    
+    int c = printf("%p\n", &a);
+	printf("c = %d\n", c);
+
+    int p = ft_printf("%p\n", &a);
+	ft_printf("p = %d\n", p);
+    return 0;
+}

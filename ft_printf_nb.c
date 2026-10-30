@@ -6,7 +6,7 @@
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 12:53:44 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/30 16:11:30 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/30 17:24:14 by vimercor      ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,5 +82,16 @@ size_t print_any_nb(long nb)
 	str_num = ft_putnb_base(nb, 10, "0123456789");
 	total += ft_putstr(str_num);
 	free(str_num);
+	return (total);
+}
+
+
+size_t ft_putpt(unsigned long long p)
+{
+	size_t total;
+	total = 0;
+	
+	total += ft_putstr("0x");
+	total += print_any_unsigned_nb(p,'x');
 	return (total);
 }
