@@ -13,6 +13,9 @@ $(NAME):$(OBJ)
 %.o: %.c
 	$(CC) -c $(CFLAGS) $< -o $@
 
+main:
+	make all
+	$(CC) $(CFLAGS) main.c -L. -lftprintf -o main
 clean:
 	rm -f $(OBJ)
 
