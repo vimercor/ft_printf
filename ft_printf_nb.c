@@ -6,7 +6,7 @@
 /*   By: vimercor <vimercor@student.codam.nl>         +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/10/30 12:53:44 by vimercor      #+#    #+#                 */
-/*   Updated: 2026/10/30 18:14:37 by vimercor      ########   odam.nl         */
+/*   Updated: 2026/10/31 01:58:15 by vito          ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ static char	*ft_putnb_base(unsigned long nb, int base, char *symbol)
 {
 	char			*str_num;
 	unsigned long	n;
-	int				total;
 	int				cnt;
 
-	total = 0;
 	n = nb;
 	cnt = 1;
 	while (n >= (unsigned long)base)
@@ -88,6 +86,8 @@ size_t	ft_putpt(unsigned long long p)
 	size_t	total;
 
 	total = 0;
+	if (p == 0)
+		return (ft_putstr("(nil)"));
 	total += ft_putstr("0x");
 	total += print_any_unsigned_nb(p, 'x');
 	return (total);
